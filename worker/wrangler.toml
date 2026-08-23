@@ -1,0 +1,16 @@
+name = "live-translate-token-broker"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Create with: wrangler kv namespace create RATE_LIMIT_KV
+# then paste the returned id below.
+kv_namespaces = [
+  { binding = "RATE_LIMIT_KV", id = "REPLACE_WITH_KV_NAMESPACE_ID" }
+]
+
+# Secret (never put the real value here): wrangler secret put GEMINI_API_KEY
+[vars]
+# GEMINI_MODEL can be overridden without redeploying secrets.
+GEMINI_MODEL = "models/gemini-3.5-live-translate-preview"
+RATE_LIMIT_PER_HOUR = "30"
